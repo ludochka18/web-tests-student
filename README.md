@@ -91,3 +91,31 @@ git rev-parse HEAD
 - [Page Object — к практике по архитектуре](https://playwright.dev/docs/pom)
 - [Спецификация API Testboard — к лабораторной](https://testboard.avito.com/docs/swagger.json)
 - [Как сделать форк репозитория](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
+
+
+## Практика по архитектуре
+
+### Модули
+
+- `configs/environment.js` — читает `.env`, хранит `BASE_URL` (по умолчанию https://testboard.avito.com) и выдаёт email и пароль учебного аккаунта (`loadCredentials`).
+- `pages/basePage.js` — базовый класс: хранит `page` и открывает переданный путь.
+- `pages/mainPage.js` — главная страница: открытие, форма входа, переход в профиль через меню пользователя.
+- `pages/loginPopupPage.js` — форма входа: локаторы полей ошибок и отправка формы.
+- `pages/profilePage.js` — страница профиля: локатор email.
+- `helpers/auth.js` — `login()` входит через API, `applyAuthToLocalStorage()` записывает сессию в localStorage браузера.
+- `fixtures/auth.fixture.js` — фикстура `authedPage`: страница, на которой пользователь уже вошёл.
+- `tests/practice/login.spec.js` — тесты «Пустая форма» и «Вход через API».
+
+### Настройка
+
+Скопируйте `.env.example` в `.env` и заполните `E2E_USER_EMAIL` и `E2E_USER_PASSWORD`.
+
+### Запуск
+
+```bash
+npm test -- tests/practice
+npm test -- tests/practice -g "пустая форма"
+npm test -- tests/practice -g "вход через API"
+npm test -- tests/practice --repeat-each=3
+npm run report
+```

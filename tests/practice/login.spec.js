@@ -1,6 +1,8 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/auth.fixture.js';
 import { MainPage } from '../../pages/mainPage.js';
 import { LoginPopupPage } from '../../pages/loginPopupPage.js';
+import { ProfilePage } from '../../pages/profilePage.js';
+import { loadCredentials } from '../../configs/environment.js';
 
 test('пустая форма показывает ошибки email и пароля', async ({ page }) => {
   // Arrange
@@ -15,4 +17,17 @@ test('пустая форма показывает ошибки email и пар�
   // Assert
   await expect(loginPopup.emailError).toHaveText('Email обязателен');
   await expect(loginPopup.passwordError).toHaveText('Пароль обязателен');
+});
+
+test('вход через API: в профиле виден email учебного аккаунта', async ({ authedPage }) => {
+  // Arrange
+  const { email } = loadCredentials();
+  const mainPage = new MainPage(authedPage);
+  const profilePage = new ProfilePage(authedPage);
+
+  // Act
+  await mainPage.openProfile();
+
+  // Assert
+  await expect(profilePage.emailText(email)).toBeVisible();
 });
