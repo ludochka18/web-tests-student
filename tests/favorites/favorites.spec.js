@@ -56,13 +56,16 @@ test.describe('Избранное гостя', () => {
     await catalogPage.open();
     await catalogPage.addToFavorites(ad.title);
     await mainPage.openFavorites();
-    await expect(favoritesPage.card(ad.title).title).toBeVisible();
+    const favoriteCard = favoritesPage.card(ad.title);
+    await expect(favoritesPage.heading).toBeVisible();
+    await expect(favoriteCard.favoriteButton, 'Сердечко в избранном до обновления')
+      .toHaveAttribute('data-favorited', 'true');
 
     // Act
     await favoritesPage.reload();
 
     // Assert
-    const favoriteCard = favoritesPage.card(ad.title);
+    await expect(page, 'После обновления должна остаться страница избранного').toHaveURL(/\/favorites/);
     await expect(favoriteCard.title, 'Карточка должна остаться после обновления').toHaveText(ad.title);
     await expect(favoriteCard.favoriteButton, 'Сердечко должно остаться выбранным')
       .toHaveAttribute('data-favorited', 'true');

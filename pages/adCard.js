@@ -1,9 +1,10 @@
 import { exactText } from '../helpers/testData.js';
 
 // Карточка объявления в каталоге или в избранном. Ищется по точному названию.
+// scope — где искать карточку: вся страница или конкретный блок (например, сетка избранного).
 export class AdCard {
-  constructor(page, title) {
-    this.root = page.locator('[data-marker="advertisement-card"]').filter({
+  constructor(page, title, scope = page) {
+    this.root = scope.locator('[data-marker="advertisement-card"]').filter({
       has: page.locator('[data-marker="ad-card-title"]', { hasText: exactText(title) }),
     });
     this.title = this.root.locator('[data-marker="ad-card-title"]');

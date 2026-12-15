@@ -24,9 +24,11 @@ export class MainPage extends BasePage {
     await this.profileLink.click();
   }
 
-  // Открывает избранное гостя через сердечко в шапке
+  // Открывает избранное гостя через сердечко в шапке и ждёт, пока адрес сменится на /favorites.
+  // Без этого ожидания следующий шаг может выполниться ещё на старой странице.
   async openFavorites() {
     await this.favoritesLinkGuest.click();
+    await this.page.waitForURL(/\/favorites/);
   }
 
   // «Мои объявления» находятся в меню пользователя

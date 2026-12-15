@@ -7,13 +7,15 @@ export class FavoritesPage extends BasePage {
     super(page);
     this.heading = page.locator('[data-marker="favorites-title"]');
     this.searchInput = page.locator('[data-marker="favorites-search"]');
-    this.cards = page.locator('[data-marker="advertisement-card"]');
+    // Карточки ищем только в сетке избранного, чтобы не перепутать с карточками каталога
+    this.grid = page.locator('[data-marker="favorites-grid"]');
+    this.cards = this.grid.locator('[data-marker="advertisement-card"]');
     // У сообщения нет data-marker, ищем по тексту
     this.emptyMessage = page.getByText('В избранном пока пусто');
   }
 
   card(title) {
-    return new AdCard(this.page, title);
+    return new AdCard(this.page, title, this.grid);
   }
 
   async search(text) {

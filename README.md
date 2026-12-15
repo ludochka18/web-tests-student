@@ -119,3 +119,49 @@ npm test -- tests/practice -g "вход через API"
 npm test -- tests/practice --repeat-each=3
 npm run report
 ```
+
+
+## Лабораторная работа
+
+10 UI-тестов для Testboard: 5 на публикацию объявления (`tests/create`) и 5 на избранное гостя (`tests/favorites`).
+
+### Настройка
+
+1. Установите зависимости и браузер:
+   ```bash
+   npm ci
+   npx playwright install chromium
+   ```
+2. Скопируйте `.env.example` в `.env` и заполните `E2E_USER_EMAIL` и `E2E_USER_PASSWORD` учебного аккаунта. Файл `.env` в Git не попадает.
+
+### Запуск
+
+```bash
+# Все тесты лабораторной
+npx playwright test tests/create tests/favorites
+
+# Проверка стабильности: каждый тест 3 раза (30 запусков)
+npx playwright test tests/create tests/favorites --repeat-each=3
+
+# Один тест по названию
+npx playwright test tests/favorites -g "после обновления"
+
+# Весь проект, включая тесты практики
+npx playwright test
+```
+
+### Отчёт
+
+```bash
+npx playwright show-report
+```
+
+Для упавших тестов в отчёте есть скриншот и trace: в trace видны все шаги теста, состояние страницы и запросы.
+
+### Как устроены тесты
+
+- `pages/` — Page Object: локаторы и действия на страницах (форма создания, каталог, карточка объявления, «Мои объявления», избранное, страница входа).
+- `helpers/advertisements.js` — запросы к API: создание, получение и удаление объявлений.
+- `helpers/testData.js` — уникальные тестовые данные и шаблоны для проверок (точное название, цена).
+- `fixtures/ads.fixture.js` — подготовка и очистка: `createAd` создаёт объявление через API, `adData` готовит данные для публикации через форму, `adCleanup` после каждого теста (в том числе упавшего) проверяет владельца и удаляет только объявления этого теста.
+- Тесты избранного работают в браузере гостем, а объявления для них создаются через API от имени учебного аккаунта.
