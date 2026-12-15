@@ -7,6 +7,8 @@ export class MainPage extends BasePage {
     this.userMenuButton = page.locator('[data-marker="user-menu-button"]');
     this.profileLink = page.locator('[data-marker="profile-link"]');
     this.myAdsLink = page.locator('[data-marker="my-ads-link"]');
+    // Сердечко в шапке для гостя
+    this.favoritesLinkGuest = page.locator('[data-marker="favorites-link-guest"]');
   }
 
   async open() {
@@ -20,6 +22,11 @@ export class MainPage extends BasePage {
   async openProfile() {
     await this.userMenuButton.click();
     await this.profileLink.click();
+  }
+
+  // Открывает избранное гостя через сердечко в шапке
+  async openFavorites() {
+    await this.favoritesLinkGuest.click();
   }
 
   // «Мои объявления» находятся в меню пользователя

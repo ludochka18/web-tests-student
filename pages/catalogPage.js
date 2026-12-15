@@ -1,5 +1,5 @@
 import { BasePage } from './basePage.js';
-import { exactText } from '../helpers/testData.js';
+import { AdCard } from './adCard.js';
 
 // Каталог объявлений на главной странице
 export class CatalogPage extends BasePage {
@@ -20,16 +20,23 @@ export class CatalogPage extends BasePage {
 
   // Карточка, у которой название совпадает с title полностью
   card(title) {
-    return this.cards.filter({
-      has: this.page.locator('[data-marker="ad-card-title"]', { hasText: exactText(title) }),
-    });
+    return new AdCard(this.page, title);
   }
 
   cardTitle(title) {
-    return this.card(title).locator('[data-marker="ad-card-title"]');
+    return this.card(title).title;
   }
 
   async openCard(title) {
     await this.cardTitle(title).click();
+  }
+
+  // Находит объявление поиском и добавляет его в избранное.
+  // Ждёт, пока сердечко станет выбранным, чтобы следующий шаг теста не опередил сайт.
+  async addToFavorites(title) {
+    await this.search(title);
+    const card = this.card(title);
+    await card.toggleFavorite();
+    await card.root.locator('[data-marker="favorite-button"][data-favorited="true"]').waitFor();
   }
 }
